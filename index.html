@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Design — Кухни, созданные для жизни</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #222222;
+            --bg-card: #2a2a2a;
+            --bg-dark: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --accent: #c8a45e;
+            --accent-hover: #d4b36e;
+            --accent-dark: #a8884a;
+            --border: #333333;
+            --border-light: #444444;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(17, 17, 17, 0.98);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--bg-dark);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .header-phone svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            transition: stroke 0.3s ease;
+        }
+
+        .header-phone:hover {
+            color: var(--accent);
+        }
+
+        .header-phone:hover svg {
+            stroke: var(--accent);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(200, 164, 94, 0.3);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-large {
+            padding: 16px 36px;
+            font-size: 15px;
+            border-radius: 8px;
+        }
+
+        /* Mobile menu */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            background: none;
+            border: none;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(17,17,17,0.95) 0%, rgba(17,17,17,0.6) 50%, rgba(17,17,17,0.4) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 80px 0;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(200, 164, 94, 0.1);
+            border: 1px solid rgba(200, 164, 94, 0.3);
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--accent);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .hero-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .hero-stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-dark {
+            background: var(--bg-dark);
+        }
+
+        .section-alt {
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header.left {
+            text-align: left;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-header.left .section-label::before {
+            display: none;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .section-header.left .section-subtitle {
+            margin: 0;
+        }
+
+        /* ===== ADVANTAGES SECTION ===== */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        .advantage-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .advantage-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(200, 164, 94, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+        }
+
+        .advantage-card:hover .advantage-icon {
+            background: rgba(200, 164, 94, 0.2);
+            transform: scale(1.1);
+        }
+
+        .advantage-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .advantage-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .advantage-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ===== PORTFOLIO SECTION ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            group: true;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(17,17,17,0.9) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .portfolio-overlay p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .portfolio-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .portfolio-nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-nav-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(200, 164, 94, 0.1);
+        }
+
+        .portfolio-counter {
+            font-size: 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .portfolio-counter span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ===== KITCHEN SELECTOR ===== */
+        .selector-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .selector-image {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .selector-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .selector-image-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .selector-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .selector-content > p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .selector-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .selector-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .selector-option:hover,
+        .selector-option.active {
+            border-color: var(--accent);
+            background: rgba(200, 164, 94, 0.05);
+        }
+
+        .selector-option-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(200, 164, 94, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .selector-option-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .selector-option h5 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .selector-option p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== MATERIALS SECTION ===== */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .material-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .material-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: var(--border-light);
+        }
+
+        .material-card-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .material-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .material-card:hover .material-card-image img {
+            transform: scale(1.08);
+        }
+
+        .material-card-body {
+            padding: 28px;
+        }
+
+        .material-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .material-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .material-card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .material-tag {
+            padding: 6px 14px;
+            background: rgba(200, 164, 94, 0.1);
+            border: 1px solid rgba(200, 164, 94, 0.2);
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ===== PROCESS SECTION ===== */
+        .process-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 39px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .process-step {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 48px;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease;
+        }
+
+        .process-step.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .process-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .process-number {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-card);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .process-content {
+            padding-top: 12px;
+        }
+
+        .process-content h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .process-content p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .process-duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 6px 14px;
+            background: rgba(200, 164, 94, 0.1);
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            color: var(--accent);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-stars svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent);
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .testimonial-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--bg-dark);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .testimonial-author-info h5 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .testimonial-author-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-dot.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .faq-left h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .faq-left > p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .faq-contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .faq-contact-card h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .faq-contact-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-color: var(--accent);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            gap: 16px;
+        }
+
+        .faq-question:hover {
+            background: rgba(200, 164, 94, 0.03);
+        }
+
+        .faq-question h5 {
+            font-size: 15px;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(200, 164, 94, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--accent);
+            transform: rotate(45deg);
+        }
+
+        .faq-toggle svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .faq-item.active .faq-toggle svg {
+            stroke: var(--bg-dark);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            position: relative;
+            padding: 120px 0;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .cta-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.2;
+        }
+
+        .cta-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(17,17,17,0.95), rgba(17,17,17,0.8));
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .cta-content p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        .cta-form input {
+            flex: 1;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .cta-form input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .cta-form input:focus {
+            border-color: var(--accent);
+        }
+
+        .cta-note {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-dark);
+            border-top: 1px solid var(--border);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-top: 16px;
+            max-width: 300px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(200, 164, 94, 0.1);
+        }
+
+        .footer-social a svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .footer-column h5 {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .footer-phone svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            stroke: currentColor;
+        }
+
+        .footer-phone:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px;
+            max-width: 480px;
+            width: 90%;
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .modal > p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-form input,
+        .modal-form textarea {
+            padding: 14px 18px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.3s ease;
+            resize: none;
+        }
+
+        .modal-form input:focus,
+        .modal-form textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .modal-form input::placeholder,
+        .modal-form textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .modal-form button {
+            margin-top: 8px;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-up-delay-1 { transition-delay: 0.1s; }
+        .fade-up-delay-2 { transition-delay: 0.2s; }
+        .fade-up-delay-3 { transition-delay: 0.3s; }
+        .fade-up-delay-4 { transition-delay: 0.4s; }
+        .fade-up-delay-5 { transition-delay: 0.5s; }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--bg-dark);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(200, 164, 94, 0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(200, 164, 94, 0.4);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .advantages-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .selector-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+            }
+
+            .nav.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .header-phone {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 120px;
+                padding-bottom: 60px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-desc {
+                font-size: 16px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline {
+                justify-content: center;
+            }
+
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .testimonial-card {
+                padding: 32px 24px;
+            }
+
+            .modal {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo">
+                    <div class="logo-icon">K</div>
+                    <div class="logo-text">KITCHEN <span>DESIGN</span></div>
+                </a>
+                <nav class="nav" id="nav">
+                    <a href="#advantages">Преимущества</a>
+                    <a href="#portfolio">Портфолио</a>
+                    <a href="#selector">Подбор</a>
+                    <a href="#materials">Материалы</a>
+                    <a href="#process">Этапы</a>
+                    <a href="#reviews">Отзывы</a>
+                    <a href="#faq">FAQ</a>
+                </nav>
+                <div class="header-right">
+                    <a href="tel:+74951234567" class="header-phone">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>+7 (495) 123-45-67</span>
+                    </a>
+                    <button class="btn-primary" onclick="openModal()">Оставить заявку</button>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobile()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BLOCK 1: HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1b74b5f9c-2ca5-458c-acf5-3d87487d1881.png" alt="Современная кухня">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    Премиум качество с 2015 года
+                </div>
+                <h1>Кухни, созданные <span>для жизни</span></h1>
+                <p class="hero-desc">Индивидуальный дизайн и премиальные решения для вашего комфортного быта. От проекта до установки за 30 дней.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-large" onclick="openModal()">Получить расчёт кухни</button>
+                    <a href="#portfolio" class="btn-outline btn-large">Смотреть каталог</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="hero-stat-number">1200+</div>
+                        <div class="hero-stat-label">Проектов реализовано</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-number">9 лет</div>
+                        <div class="hero-stat-label">На рынке</div>
+                    </div>
+                    <div>
+                        <div class="hero-stat-number">5 лет</div>
+                        <div class="hero-stat-label">Гарантия</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 2: ADVANTAGES -->
+    <section class="section section-dark" id="advantages">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-label">
+                    Почему мы
+                </div>
+                <h2 class="section-title">Наши преимущества</h2>
+                <p class="section-subtitle">Мы объединяем дизайн, технологии и качество, чтобы создать кухню вашей мечты</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card fade-up fade-up-delay-1">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4 class="advantage-title">Гарантия 5 лет</h4>
+                    <p class="advantage-desc">Полная гарантия на все комплектующие и фурнитуру</p>
+                </div>
+                <div class="advantage-card fade-up fade-up-delay-2">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
+                    <h4 class="advantage-title">Своё производство</h4>
+                    <p class="advantage-desc">Полный цикл производства без посредников и наценок</p>
+                </div>
+                <div class="advantage-card fade-up fade-up-delay-3">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h4 class="advantage-title">Срок 30 дней</h4>
+                    <p class="advantage-desc">От замера до установки за фиксированный срок</p>
+                </div>
+                <div class="advantage-card fade-up fade-up-delay-4">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <h4 class="advantage-title">3D-проект бесплатно</h4>
+                    <p class="advantage-desc">Визуализация вашей будущей кухни до начала работ</p>
+                </div>
+                <div class="advantage-card fade-up fade-up-delay-5">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h4 class="advantage-title">Монтаж под ключ</h4>
+                    <p class="advantage-desc">Профессиональная установка с подключением техники</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 3: PORTFOLIO -->
+    <section class="section" id="portfolio">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-label">
+                    Портфолио
+                </div>
+                <h2 class="section-title">Наши работы</h2>
+                <p class="section-subtitle">Каждый проект — уникальное решение, адаптированное под пространство и пожелания клиента</p>
+            </div>
+            <div class="portfolio-grid fade-up">
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1b74b5f9c-2ca5-458c-acf5-3d87487d1881.png" alt="Кухня Лофт">
+                    <div class="portfolio-overlay">
+                        <h4>Кухня «Лофт»</h4>
+                        <p>Тёмный массив, мраморная столешница</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1e6125ec0-bf43-40f2-883b-bf6b4ae3b528.png" alt="Кухня Скандинавия">
+                    <div class="portfolio-overlay">
+                        <h4>Кухня «Скандинавия»</h4>
+                        <p>Светлое дерево, белые фасады</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1ceabd005-d95a-40dc-871c-8bf2f8ed2728.png" alt="Кухня Модерн">
+                    <div class="portfolio-overlay">
+                        <h4>Кухня «Модерн»</h4>
+                        <p>Матовые фасады, встроенная техника</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/19881c0e0-4f81-4a3b-856b-aa696c1a38ed.png" alt="Кухня Прованс">
+                    <div class="portfolio-overlay">
+                        <h4>Кухня «Прованс»</h4>
+                        <p>Островная планировка, барные стулья</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-nav fade-up">
+                <button class="portfolio-nav-btn" onclick="changePortfolio(-1)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="portfolio-counter"><span id="portfolioCurrent">1</span> / 3</div>
+                <button class="portfolio-nav-btn" onclick="changePortfolio(1)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 4: KITCHEN SELECTOR -->
+    <section class="section section-dark" id="selector">
+        <div class="container">
+            <div class="selector-layout">
+                <div class="selector-image fade-up">
+                    <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/19011e0e2-0fe2-4403-b217-5db6a01e59fb.png" alt="Подбор кухни">
+                    <div class="selector-image-badge">Подберём за 5 минут</div>
+                </div>
+                <div class="selector-content fade-up">
+                    <div class="section-label" style="justify-content: flex-start;">
+                        Конфигуратор
+                    </div>
+                    <h3>Подберите кухню под себя</h3>
+                    <p>Ответьте на несколько вопросов, и мы предложим оптимальное решение для вашего пространства и бюджета.</p>
+                    <div class="selector-options">
+                        <div class="selector-option active" onclick="selectOption(this)">
+                            <div class="selector-option-icon">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                            </div>
+                            <div>
+                                <h5>Прямая кухня</h5>
+                                <p>Классическое решение для узких помещений</p>
+                            </div>
+                        </div>
+                        <div class="selector-option" onclick="selectOption(this)">
+                            <div class="selector-option-icon">
+                                <svg viewBox="0 0 24 24"><path d="M21 2H3a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/><path d="M21 10H3"/><path d="M10 10v12"/></svg>
+                            </div>
+                            <div>
+                                <h5>Угловая кухня</h5>
+                                <p>Максимальное использование пространства</p>
+                            </div>
+                        </div>
+                        <div class="selector-option" onclick="selectOption(this)">
+                            <div class="selector-option-icon">
+                                <svg viewBox="0 0 24 24"><path d="M21 10H3"/><path d="M21 6H3"/><path d="M21 14H3"/><path d="M21 18H3"/></svg>
+                            </div>
+                            <div>
+                                <h5>П-образная кухня</h5>
+                                <p>Идеально для просторных помещений</p>
+                            </div>
+                        </div>
+                        <div class="selector-option" onclick="selectOption(this)">
+                            <div class="selector-option-icon">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M12 7V4"/><path d="M8 7V5"/><path d="M16 7V5"/></svg>
+                            </div>
+                            <div>
+                                <h5>Кухня с островом</h5>
+                                <p>Премиальное решение с рабочей зоной</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-large" onclick="openModal()">Рассчитать стоимость</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 5: MATERIALS -->
+    <section class="section" id="materials">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-label">
+                    Материалы
+                </div>
+                <h2 class="section-title">Премиальные материалы</h2>
+                <p class="section-subtitle">Используем только проверенные материалы от ведущих мировых производителей</p>
+            </div>
+            <div class="materials-grid">
+                <div class="material-card fade-up fade-up-delay-1">
+                    <div class="material-card-image">
+                        <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1d82e14e4-0a14-4cf2-b818-aa2a1fcb6545.png" alt="Мрамор и кварц">
+                    </div>
+                    <div class="material-card-body">
+                        <h4>Натуральный камень</h4>
+                        <p>Мрамор, гранит и кварцевый агломерат для столешниц. Устойчивость к влаге и механическим повреждениям.</p>
+                        <div class="material-card-features">
+                            <span class="material-tag">Мрамор</span>
+                            <span class="material-tag">Гранит</span>
+                            <span class="material-tag">Кварц</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="material-card fade-up fade-up-delay-2">
+                    <div class="material-card-image">
+                        <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1e6125ec0-bf43-40f2-883b-bf6b4ae3b528.png" alt="Массив дерева">
+                    </div>
+                    <div class="material-card-body">
+                        <h4>Массив дерева</h4>
+                        <p>Дуб, ясень и орех для фасадов и столешниц. Экологичный материал с уникальной текстурой.</p>
+                        <div class="material-card-features">
+                            <span class="material-tag">Дуб</span>
+                            <span class="material-tag">Ясень</span>
+                            <span class="material-tag">Орех</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="material-card fade-up fade-up-delay-3">
+                    <div class="material-card-image">
+                        <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1ceabd005-d95a-40dc-871c-8bf2f8ed2728.png" alt="Фурнитура">
+                    </div>
+                    <div class="material-card-body">
+                        <h4>Фурнитура Blum</h4>
+                        <p>Австрийская фурнитура с системой плавного закрывания. 200 000 циклов безотказной работы.</p>
+                        <div class="material-card-features">
+                            <span class="material-tag">Blum</span>
+                            <span class="material-tag">Hettich</span>
+                            <span class="material-tag">Soft-close</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 6: PROCESS -->
+    <section class="section section-dark" id="process">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-label">
+                    Этапы работы
+                </div>
+                <h2 class="section-title">Как мы работаем</h2>
+                <p class="section-subtitle">Прозрачный процесс от первого звонка до установки готовой кухни</p>
+            </div>
+            <div class="process-timeline">
+                <div class="process-step fade-up">
+                    <div class="process-number">01</div>
+                    <div class="process-content">
+                        <h4>Замер и консультация</h4>
+                        <p>Бесплатный выезд дизайнера на объект. Обмер помещения, обсуждение пожеланий и стиля будущей кухни.</p>
+                        <div class="process-duration">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            1–2 часа
+                        </div>
+                    </div>
+                </div>
+                <div class="process-step fade-up">
+                    <div class="process-number">02</div>
+                    <div class="process-content">
+                        <h4>3D-дизайн проект</h4>
+                        <p>Создание фотореалистичной визуализации вашей кухни. Вносим правки до полного утверждения.</p>
+                        <div class="process-duration">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            3–5 дней
+                        </div>
+                    </div>
+                </div>
+                <div class="process-step fade-up">
+                    <div class="process-number">03</div>
+                    <div class="process-content">
+                        <h4>Производство</h4>
+                        <p>Изготовление на собственном производстве с контролем качества на каждом этапе. Используем европейское оборудование.</p>
+                        <div class="process-duration">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            14–21 день
+                        </div>
+                    </div>
+                </div>
+                <div class="process-step fade-up">
+                    <div class="process-number">04</div>
+                    <div class="process-content">
+                        <h4>Доставка и монтаж</h4>
+                        <p>Бережная доставка и профессиональная установка с подключением всей техники. Уборка после монтажа.</p>
+                        <div class="process-duration">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            1–2 дня
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 7: ABOUT / DESIGNER -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="selector-layout">
+                <div class="selector-content fade-up">
+                    <div class="section-label" style="justify-content: flex-start;">
+                        О компании
+                    </div>
+                    <h3>Создаём кухни с душой</h3>
+                    <p>Мы — команда дизайнеров и инженеров с 9-летним опытом. За это время реализовали более 1200 проектов и получили безупречную репутацию.</p>
+                    <div class="selector-options">
+                        <div class="selector-option">
+                            <div class="selector-option-icon">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div>
+                                <h5>Команда из 30+ специалистов</h5>
+                                <p>Дизайнеры, инженеры, монтажники</p>
+                            </div>
+                        </div>
+                        <div class="selector-option">
+                            <div class="selector-option-icon">
+                                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <div>
+                                <h5>Собственное производство 2000 м²</h5>
+                                <p>Полный цикл на европейском оборудовании</p>
+                            </div>
+                        </div>
+                        <div class="selector-option">
+                            <div class="selector-option-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            </div>
+                            <div>
+                                <h5>Рейтинг 4.9 на Яндекс.Картах</h5>
+                                <p>Более 500 положительных отзывов</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="selector-image fade-up">
+                    <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/144ffa078-9471-4e84-b3b6-b61a379b377c.png" alt="Дизайнер за работой">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 8: TESTIMONIALS -->
+    <section class="section section-dark" id="reviews">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-label">
+                    Отзывы
+                </div>
+                <h2 class="section-title">Что говорят клиенты</h2>
+                <p class="section-subtitle">Реальные отзывы от людей, которые доверили нам свою кухню</p>
+            </div>
+            <div class="testimonials-slider fade-up" id="testimonialSlider">
+                <div class="testimonial-card" id="testimonialCard">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                    </div>
+                    <p class="testimonial-text" id="testimonialText">Заказали угловую кухню с островом. Дизайнер учёл все наши пожелания, предложила несколько вариантов планировки. Монтаж выполнили за один день — всё идеально подогнано, техника подключена. Уже полгода пользуемся — ни одного нарекания.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" id="testimonialAvatar">А</div>
+                        <div class="testimonial-author-info">
+                            <h5 id="testimonialName">Анна Петрова</h5>
+                            <p id="testimonialRole">Квартира 85 м², ЖК «Сити Парк»</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <button class="testimonial-dot active" onclick="goToTestimonial(0)"></button>
+                    <button class="testimonial-dot" onclick="goToTestimonial(1)"></button>
+                    <button class="testimonial-dot" onclick="goToTestimonial(2)"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 9: FAQ -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="faq-grid">
+                <div class="faq-left fade-up">
+                    <div class="section-label" style="justify-content: flex-start;">
+                        Вопросы
+                    </div>
+                    <h3>Частые вопросы</h3>
+                    <p>Ответы на самые популярные вопросы наших клиентов. Если не нашли ответ — свяжитесь с нами.</p>
+                    <div class="faq-contact-card">
+                        <h5>Нужна консультация?</h5>
+                        <p>Оставьте заявку и наш специалист свяжется с вами в течение 15 минут.</p>
+                        <button class="btn-primary" onclick="openModal()">Позвоните мне</button>
+                    </div>
+                </div>
+                <div class="faq-list fade-up">
+                    <div class="faq-item active">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h5>Какой срок изготовления кухни?</h5>
+                            <div class="faq-toggle">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-answer" style="max-height: 200px;">
+                            <div class="faq-answer-inner">Стандартный срок производства — 21 рабочий день. При наличии готовых модулей на складе возможна экспресс-изготовление за 10 дней. Точные сроки зависят от сложности проекта и выбранных материалов.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h5>Можно ли заказать кухню по индивидуальному проекту?</h5>
+                            <div class="faq-toggle">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">Да, мы специализируемся на индивидуальных проектах. Каждый заказ уникален — мы проектируем кухню под ваше помещение, учитывая все особенности планировки, коммуникаций и ваших пожеланий.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h5>Какая гарантия на кухню?</h5>
+                            <div class="faq-toggle">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">Мы предоставляем гарантию 5 лет на корпус и фасады, 3 года на фурнитуру Blum и Hettich, а также 2 года на монтаж. Гарантийное обслуживание включает бесплатный ремонт или замену дефектных элементов.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h5>Есть ли рассрочка или кредит?</h5>
+                            <div class="faq-toggle">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">Да, доступна беспроцентная рассрочка на 6 и 12 месяцев, а также кредит от наших банков-партнёров. Первоначальный взнос — от 30%. Все условия обсуждаются индивидуально.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFaq(this)">
+                            <h5>Входит ли доставка и монтаж в стоимость?</h5>
+                            <div class="faq-toggle">
+                                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </div>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">Доставка по Москве бесплатна при заказе от 200 000 ₽. Монтаж рассчитывается отдельно и составляет 10–15% от стоимости кухни. В стоимость монтажа входит установка, подключение техники и вывоз упаковки.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCK 10: CTA -->
+    <section class="cta-section" id="cta">
+        <div class="cta-bg">
+            <img src="https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1b74b5f9c-2ca5-458c-acf5-3d87487d1881.png" alt="CTA background">
+        </div>
+        <div class="cta-overlay"></div>
+        <div class="container">
+            <div class="cta-content fade-up">
+                <div class="section-label">
+                    Начните сегодня
+                </div>
+                <h2>Готовы обсудить ваш проект?</h2>
+                <p>Оставьте номер телефона и получите бесплатную консультацию дизайнера и предварительный расчёт стоимости вашей кухни.</p>
+                <div class="cta-form">
+                    <input type="tel" placeholder="+7 (___) ___-__-__" id="ctaPhone">
+                    <button class="btn-primary btn-large" onclick="submitCta()">Получить расчёт</button>
+                </div>
+                <p class="cta-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">K</div>
+                        <div class="logo-text">KITCHEN <span>DESIGN</span></div>
+                    </a>
+                    <p>Создаём кухни премиум-класса с 2015 года. Индивидуальный дизайн, европейские материалы, собственное производство.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Telegram">
+                            <svg viewBox="0 0 24 24"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-17.15 6.596c-1.034.4-1.07 1.206-.187 1.55l4.426 1.732 1.562 5.096c.19.624.762.624 1.06.246l2.245-2.094 4.677 3.472c.488.363 1.052.157 1.26-.443l3.594-14.87c.25-1.036-.37-1.637-1.18-1.49z"/></svg>
+                        </a>
+                        <a href="#" aria-label="WhatsApp">
+                            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 0 0 .611.611l4.458-1.495A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.592-.768-6.387-2.073l-.445-.33-3.127 1.05 1.05-3.127-.33-.445A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                        </a>
+                        <a href="#" aria-label="VK">
+                            <svg viewBox="0 0 24 24"><path d="M21.547 7h-3.29a.743.743 0 0 0-.655.392s-1.312 2.416-1.734 3.23C14.734 12.813 14 12.126 14 11.11V7.603A1.104 1.104 0 0 0 12.896 6.5h-2.474a1.982 1.982 0 0 0-1.75.813s1.255-.204 1.255 1.49c0 .42.022 1.626.04 2.64a.73.73 0 0 1-1.272.503 21.54 21.54 0 0 1-2.498-4.543.693.693 0 0 0-.63-.403h-2.99a.508.508 0 0 0-.48.685C3.005 10.522 6.918 18 11.38 18h1.878a.742.742 0 0 0 .742-.742v-1.135a.73.73 0 0 1 1.23-.53l2.247 2.112a1.09 1.09 0 0 0 .746.295h2.953c1.424 0 1.424-.988.647-1.753-.546-.538-2.518-2.617-2.518-2.617a1.02 1.02 0 0 1-.078-1.323c.637-.84 1.68-2.212 2.122-2.8.603-.804.168-1.477-.802-1.477z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h5>Каталог</h5>
+                    <ul>
+                        <li><a href="#">Прямые кухни</a></li>
+                        <li><a href="#">Угловые кухни</a></li>
+                        <li><a href="#">П-образные кухни</a></li>
+                        <li><a href="#">Кухни с островом</a></li>
+                        <li><a href="#">Мини-кухни</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Компания</h5>
+                    <ul>
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Портфолио</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Контакты</h5>
+                    <ul>
+                        <li>
+                            <a href="tel:+74951234567" class="footer-phone">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                                +7 (495) 123-45-67
+                            </a>
+                        </li>
+                        <li><a href="mailto:info@kitchendesign.ru">info@kitchendesign.ru</a></li>
+                        <li><a href="#">Москва, ул. Примерная, 42</a></li>
+                        <li><a href="#">Пн–Сб: 10:00–20:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Kitchen Design. Все права защищены.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Карта сайта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3>Оставить заявку</h3>
+            <p>Заполните форму и мы свяжемся с вами в течение 15 минут</p>
+            <form class="modal-form" onsubmit="submitModal(event)">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                <textarea rows="3" placeholder="Комментарий (необязательно)"></textarea>
+                <button type="submit" class="btn-primary btn-large" style="width:100%;justify-content:center;">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()"></button>
+        <img id="lightboxImg" src="" alt="Кухня">
+    </div>
+
+    <!-- SCROLL TO TOP -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+        // ===== HEADER SCROLL =====
+        const header = document.getElementById('header');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== MOBILE MENU =====
+        function toggleMobile() {
+            const nav = document.getElementById('nav');
+            const toggle = document.getElementById('mobileToggle');
+            nav.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav').classList.remove('active');
+                document.getElementById('mobileToggle').classList.remove('active');
+            });
+        });
+
+        // ===== MODAL =====
+        function openModal() {
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (e.target === document.getElementById('modalOverlay')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function submitModal(e) {
+            e.preventDefault();
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+            alert('Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время.');
+        }
+
+        // ===== LIGHTBOX =====
+        function openLightbox(el) {
+            const img = el.querySelector('img');
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ===== PORTFOLIO SLIDER =====
+        const portfolioData = [
+            [
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1b74b5f9c-2ca5-458c-acf5-3d87487d1881.png', title: 'Кухня «Лофт»', desc: 'Тёмный массив, мраморная столешница' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1e6125ec0-bf43-40f2-883b-bf6b4ae3b528.png', title: 'Кухня «Скандинавия»', desc: 'Светлое дерево, белые фасады' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1ceabd005-d95a-40dc-871c-8bf2f8ed2728.png', title: 'Кухня «Модерн»', desc: 'Матовые фасады, встроенная техника' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/19881c0e0-4f81-4a3b-856b-aa696c1a38ed.png', title: 'Кухня «Прованс»', desc: 'Островная планировка, барные стулья' }
+            ],
+            [
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/19011e0e2-0fe2-4403-b217-5db6a01e59fb.png', title: 'Кухня «Минимализм»', desc: 'Чёрные фасады, золотая фурнитура' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1b74b5f9c-2ca5-458c-acf5-3d87487d1881.png', title: 'Кухня «Классика»', desc: 'Натуральный дуб, каменная столешница' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1e6125ec0-bf43-40f2-883b-bf6b4ae3b528.png', title: 'Кухня «Эко»', desc: 'Переработанные материалы,绿植装饰' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1ceabd005-d95a-40dc-871c-8bf2f8ed2728.png', title: 'Кухня «Хай-тек»', desc: 'Хромированные детали, LED-подсветка' }
+            ],
+            [
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/19881c0e0-4f81-4a3b-856b-aa696c1a38ed.png', title: 'Кухня «Тоскана»', desc: 'Тёплые тона, кирпичная кладка' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/19011e0e2-0fe2-4403-b217-5db6a01e59fb.png', title: 'Кухня «Арт-деко»', desc: 'Геометрия, латунь, мрамор' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1b74b5f9c-2ca5-458c-acf5-3d87487d1881.png', title: 'Кухня «Индустриал»', desc: 'Бетон, металл, открытые полки' },
+                { img: 'https://image.qwenlm.ai/public_source/8fdf1de4-10fc-4db8-a0ee-7e265727b4cd/1e6125ec0-bf43-40f2-883b-bf6b4ae3b528.png', title: 'Кухня «Нео-барокко»', desc: 'Изогнутые фасады, позолота' }
+            ]
+        ];
+
+        let currentPortfolio = 0;
+
+        function changePortfolio(dir) {
+            currentPortfolio = (currentPortfolio + dir + portfolioData.length) % portfolioData.length;
+            updatePortfolio();
+        }
+
+        function updatePortfolio() {
+            const grid = document.querySelector('.portfolio-grid');
+            const items = portfolioData[currentPortfolio];
+            grid.innerHTML = items.map(item => `
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="${item.img}" alt="${item.title}">
+                    <div class="portfolio-overlay">
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('portfolioCurrent').textContent = currentPortfolio + 1;
+        }
+
+        // ===== SELECTOR OPTIONS =====
+        function selectOption(el) {
+            document.querySelectorAll('.selector-option').forEach(opt => opt.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // ===== TESTIMONIALS =====
+        const testimonials = [
+            {
+                text: 'Заказали угловую кухню с островом. Дизайнер учёл все наши пожелания, предложила несколько вариантов планировки. Монтаж выполнили за один день — всё идеально подогнано, техника подключена. Уже полгода пользуемся — ни одного нарекания.',
+                name: 'Анна Петрова',
+                role: 'Квартира 85 м², ЖК «Сити Парк»',
+                avatar: 'А'
+            },
+            {
+                text: 'Обратились по рекомендации друзей. Результат превзошёл ожидания — кухня выглядит как из журнала. Особенно порадовала организация пространства: каждый сантиметр продуман. Фурнитура работает безупречно.',
+                name: 'Дмитрий Козлов',
+                role: 'Дом 200 м², Подмосковье',
+                avatar: 'Д'
+            },
+            {
+                text: 'Второй раз заказываем кухню в Kitchen Design. Первый раз — для себя, теперь для квартиры дочери. Качество на высоте, сроки соблюдены, цена адекватная. Рекомендую всем, кто ценит качество и индивидуальный подход.',
+                name: 'Елена Смирнова',
+                role: 'Квартира 65 м², Москва',
+                avatar: 'Е'
+            }
+        ];
+
+        let currentTestimonial = 0;
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            const card = document.getElementById('testimonialCard');
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                document.getElementById('testimonialText').textContent = testimonials[index].text;
+                document.getElementById('testimonialName').textContent = testimonials[index].name;
+                document.getElementById('testimonialRole').textContent = testimonials[index].role;
+                document.getElementById('testimonialAvatar').textContent = testimonials[index].avatar;
+
+                document.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            goToTestimonial((currentTestimonial + 1) % testimonials.length);
+        }, 6000);
+
+        // Add transition to testimonial card
+        document.getElementById('testimonialCard').style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+        // ===== FAQ =====
+        function toggleFaq(el) {
+            const item = el.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const isActive = item.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-answer').style.maxHeight = '0';
+            });
+
+            // Open clicked if it was closed
+            if (!isActive) {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        }
+
+        // ===== CTA FORM =====
+        function submitCta() {
+            const phone = document.getElementById('ctaPhone').value;
+            if (phone.length >= 10) {
+                alert('Спасибо! Мы перезвоним вам в ближайшее время.');
+                document.getElementById('ctaPhone').value = '';
+            } else {
+                alert('Пожалуйста, введите корректный номер телефона.');
+            }
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .process-step').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== KEYBOARD EVENTS =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== COUNTER ANIMATION =====
+        function animateCounters() {
+            const counters = document.querySelectorAll('.hero-stat-number');
+            counters.forEach(counter => {
+                const text = counter.textContent;
+                const num = parseInt(text);
+                if (isNaN(num)) return;
+
+                let current = 0;
+                const suffix = text.replace(/[0-9]/g, '');
+                const increment = Math.ceil(num / 60);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= num) {
+                        current = num;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = current + suffix;
+                }, 30);
+            });
+        }
+
+        // Trigger counter animation when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    heroObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        heroObserver.observe(document.querySelector('.hero-stats'));
+    </script>
+</body>
+</html>
+
